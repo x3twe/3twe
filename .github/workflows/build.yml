@@ -9,6 +9,7 @@ jobs:
       - uses: NuGet/setup-nuget@v2
       - run: nuget restore BorderlessGaming.sln
       - run: msbuild BorderlessGaming.sln /p:Configuration=Release
+      - run: xcopy Languages BorderlessGaming\bin\Release\Languages\ /E /I /Y
       - uses: actions/upload-artifact@v4
         with:
           name: BorderlessGaming
